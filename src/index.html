@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="caramel">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMA-Compare</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="tabs">
+    <button id="tabFolder" class="tab active" data-i18n="folderCompare">Folder Compare</button>
+    <button id="tabText" class="tab" data-i18n="textCompare">Text Compare</button>
+  </div>
+  <div class="top-right">
+    <span id="demoBadge" class="demo hidden">DEMO</span>
+    <select id="themeSel" title="Theme"></select>
+    <select id="langSel" title="Language">
+      <option value="en">English</option>
+      <option value="ko">한국어</option>
+    </select>
+  </div>
+</header>
+
+<main>
+  <!-- Folder compare -->
+  <section id="folderPane">
+    <div class="pathrow">
+      <label data-i18n="left">Left</label>
+      <input id="leftFolder" type="text" spellcheck="false" placeholder="/home/user/project-a">
+      <button id="pickLeftFolder" data-i18n="browse">Browse…</button>
+      <button id="swapFolders" title="Swap">⇄</button>
+      <label data-i18n="right">Right</label>
+      <input id="rightFolder" type="text" spellcheck="false" placeholder="/home/user/project-b">
+      <button id="pickRightFolder" data-i18n="browse">Browse…</button>
+    </div>
+    <div class="pathrow">
+      <label data-i18n="criterion">Compare by</label>
+      <select id="criterionSel">
+        <option value="size_date" data-i18n="critSizeDate">Size + date</option>
+        <option value="size" data-i18n="critSize">Size only</option>
+        <option value="hash" data-i18n="critHash">Content hash</option>
+      </select>
+      <label data-i18n="excludes">Exclude</label>
+      <input id="excludes" type="text" spellcheck="false" value="node_modules, target, .git">
+      <button id="compareBtn" class="primary" data-i18n="compare">Compare</button>
+    </div>
+    <div class="pathrow summary-row">
+      <span id="summary" class="summary"></span>
+      <span class="filters">
+        <label><input type="checkbox" id="fSame" checked> <span data-i18n="same">Same</span></label>
+        <label><input type="checkbox" id="fDiff" checked> <span data-i18n="different">Different</span></label>
+        <label><input type="checkbox" id="fLeft" checked> <span data-i18n="leftOnly">Left only</span></label>
+        <label><input type="checkbox" id="fRight" checked> <span data-i18n="rightOnly">Right only</span></label>
+      </span>
+      <span class="sync-btns">
+        <button id="syncLR" data-i18n="syncLR">Copy Left → Right</button>
+        <button id="syncRL" data-i18n="syncRL">Copy Right → Left</button>
+      </span>
+    </div>
+    <div id="folderResult" class="result">
+      <div class="empty" data-i18n="folderHint">Pick two folders and press Compare. Double-click a file to see the text diff.</div>
+    </div>
+  </section>
+
+  <!-- Text compare -->
+  <section id="textPane" class="hidden">
+    <div class="pathrow">
+      <label data-i18n="left">Left</label>
+      <input id="leftFile" type="text" spellcheck="false" placeholder="/path/to/left.txt">
+      <button id="pickLeftFile" data-i18n="browse">Browse…</button>
+      <label data-i18n="right">Right</label>
+      <input id="rightFile" type="text" spellcheck="false" placeholder="/path/to/right.txt">
+      <button id="pickRightFile" data-i18n="browse">Browse…</button>
+      <button id="diffBtn" class="primary" data-i18n="compare">Compare</button>
+    </div>
+    <div class="pathrow summary-row"><span id="diffSummary" class="summary"></span></div>
+    <div id="diffResult" class="result">
+      <div class="empty" data-i18n="textHint">Pick two text files and press Compare.</div>
+    </div>
+  </section>
+</main>
+
+<footer id="statusbar">
+  <span id="status"></span>
+  <span class="version">omacompare-v3 · v0.3.0</span>
+</footer>
+
+<!-- Confirm / progress popup -->
+<div id="modalBack" class="modal-back hidden">
+  <div class="modal">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div id="modalProgress" class="hidden">
+      <div class="bar"><div id="barFill"></div></div>
+      <div id="progressText" class="progress-text"></div>
+    </div>
+    <div class="modal-btns">
+      <button id="modalCancel" data-i18n="cancel">Cancel</button>
+      <button id="modalOk" class="primary" data-i18n="run">Run</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

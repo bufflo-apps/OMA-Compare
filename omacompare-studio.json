@@ -1,0 +1,48 @@
+{
+  "apps": [
+    {
+      "id": "omacompare",
+      "name": "OMA-Compare",
+      "kind": "desktop",
+      "latest": "v3",
+      "zip_prefix": "omacompare",
+      "design": "Beyond Compare-style folder + text compare. Rust+Tauri, 10 themes, English default / Korean saved.",
+      "features": [
+        "Folder compare: same/different/left-only/right-only colors, size+date / size / content-hash criteria",
+        "Exclude patterns (node_modules, target, .git default; *.log wildcards)",
+        "Text compare: side-by-side line diff, double-click file in folder list opens diff",
+        "Copy Left->Right / Right->Left with confirm list + progress popup, never deletes",
+        "Common progress status window: job name, current item, % + bar, done/total count and elapsed time while working; completion notice with Close button, error notice on failure. Unknown totals show an animated indeterminate bar (no fake %)."
+      ],
+      "memo": "OneMoreApp public name OMA-Compare. PC build/run not yet confirmed.",
+      "links": [],
+      "github": "",
+      "site": "",
+      "versions": [
+        {
+          "version": "v1",
+          "date": "2026-12-22",
+          "note": "First version: folder compare with criteria + excludes, text line diff, one-way copy sync with confirm/progress, 10 themes, EN/KO.",
+          "blocked": false,
+          "status": "",
+          "memo": ""
+        },
+        {
+          "version": "v2",
+          "date": "2026-12-23",
+          "note": "Common progress status: folder/text compare and copy planning show the common status window with completion/error notice; copy popup adds elapsed time and keeps errors open with a Close button instead of closing silently.",
+          "blocked": false,
+          "status": "최신",
+          "memo": ""
+        },
+        {
+          "version": "v3",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-Compare (OMA- distribution naming). No functional change."
+        }
+      ],
+      "last_run_method": "",
+      "alarm_seen_version": ""
+    }
+  ]
+}
