@@ -5,7 +5,7 @@
  "kind": "linux",
  "version": "v3",
  "display_version": "0.3.0",
- "released_at": "2026-12-24",
+ "released_at": "2026-12-25",
  "summary": "Beyond Compare-style folder + text compare. Rust+Tauri, 10 themes, English default / Korean saved.",
  "category": "데스크톱·유틸리티",
  "title_ko": "OMA-Compare",
